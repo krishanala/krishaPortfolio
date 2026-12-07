@@ -1,0 +1,7 @@
+# GitHub Pages builds this site with Jekyll, which would otherwise publish
+# every Markdown file as a page. These are notes for working on the site,
+# not part of it, so they stay off the live site (they remain in the repo).
+exclude:
+  - README.md
+  - PRODUCT.md
+  - DESIGN.md

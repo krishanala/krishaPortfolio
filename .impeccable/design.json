@@ -1,0 +1,503 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T00:00:00Z",
+  "title": "Design System: Krisha",
+  "provenance": {
+    "direction": "Opening titles (own world; owner's pick over the roll's assigned option)",
+    "formSeed": "seed:5a2515b5c8f6479f",
+    "basis": "code-led build; no mocks, comps or generated imagery",
+    "evidence": "site.css?v=32771881, site.js?v=a6f077a3, sky.js?v=9bc9c396; .impeccable/review/ captures"
+  },
+  "extensions": {
+    "colorMeta": {
+      "band": {
+        "role": "neutral",
+        "displayName": "Zenith Ink",
+        "canonical": "oklch(13.0% 0.019 270)",
+        "cssVar": "--band",
+        "tonalRamp": [
+          "oklch(15% 0.004 270)",
+          "oklch(27% 0.008 270)",
+          "oklch(39% 0.012 270)",
+          "oklch(51% 0.016 270)",
+          "oklch(63% 0.018 270)",
+          "oklch(75% 0.014 270)",
+          "oklch(86% 0.010 270)",
+          "oklch(95% 0.007 270)"
+        ]
+      },
+      "band-raised": {
+        "role": "neutral",
+        "displayName": "Raised Ink",
+        "canonical": "oklch(19.2% 0.021 268)",
+        "cssVar": "--band-raised",
+        "tonalRamp": [
+          "oklch(15% 0.004 268)",
+          "oklch(27% 0.008 268)",
+          "oklch(39% 0.013 268)",
+          "oklch(51% 0.018 268)",
+          "oklch(63% 0.020 268)",
+          "oklch(75% 0.015 268)",
+          "oklch(86% 0.011 268)",
+          "oklch(95% 0.008 268)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Bone",
+        "canonical": "oklch(95.9% 0.011 85)",
+        "cssVar": "--ink",
+        "tonalRamp": [
+          "oklch(15% 0.002 85)",
+          "oklch(27% 0.004 85)",
+          "oklch(39% 0.007 85)",
+          "oklch(51% 0.009 85)",
+          "oklch(63% 0.010 85)",
+          "oklch(75% 0.008 85)",
+          "oklch(86% 0.006 85)",
+          "oklch(95% 0.004 85)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Dust",
+        "canonical": "oklch(76.6% 0.020 83)",
+        "cssVar": "--ink-soft",
+        "tonalRamp": [
+          "oklch(15% 0.004 83)",
+          "oklch(27% 0.008 83)",
+          "oklch(39% 0.012 83)",
+          "oklch(51% 0.017 83)",
+          "oklch(63% 0.019 83)",
+          "oklch(75% 0.015 83)",
+          "oklch(86% 0.011 83)",
+          "oklch(95% 0.007 83)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Slate Rule",
+        "canonical": "oklch(34.0% 0.024 266)",
+        "cssVar": "--rule",
+        "tonalRamp": [
+          "oklch(15% 0.005 266)",
+          "oklch(27% 0.010 266)",
+          "oklch(39% 0.015 266)",
+          "oklch(51% 0.020 266)",
+          "oklch(63% 0.023 266)",
+          "oklch(75% 0.017 266)",
+          "oklch(86% 0.013 266)",
+          "oklch(95% 0.009 266)"
+        ]
+      },
+      "horizon-gold": {
+        "role": "primary",
+        "displayName": "Horizon Gold",
+        "canonical": "oklch(76.8% 0.145 65)",
+        "cssVar": "--gold",
+        "tonalRamp": [
+          "oklch(15% 0.029 65)",
+          "oklch(27% 0.058 65)",
+          "oklch(39% 0.090 65)",
+          "oklch(51% 0.121 65)",
+          "oklch(63% 0.137 65)",
+          "oklch(75% 0.105 65)",
+          "oklch(86% 0.076 65)",
+          "oklch(95% 0.053 65)"
+        ]
+      },
+      "error": {
+        "role": "error",
+        "displayName": "Ember",
+        "canonical": "oklch(80.6% 0.111 31)",
+        "cssVar": "--error",
+        "tonalRamp": [
+          "oklch(15% 0.022 31)",
+          "oklch(27% 0.044 31)",
+          "oklch(39% 0.069 31)",
+          "oklch(51% 0.093 31)",
+          "oklch(63% 0.105 31)",
+          "oklch(75% 0.081 31)",
+          "oklch(86% 0.059 31)",
+          "oklch(95% 0.040 31)"
+        ]
+      },
+      "sky-day-top": {
+        "role": "sky",
+        "displayName": "Day Sky, zenith",
+        "canonical": "oklch(41.4% 0.129 255)",
+        "cssVar": "--sky-top",
+        "tonalRamp": [
+          "oklch(15% 0.026 255)",
+          "oklch(27% 0.052 255)",
+          "oklch(39% 0.080 255)",
+          "oklch(51% 0.108 255)",
+          "oklch(63% 0.122 255)",
+          "oklch(75% 0.094 255)",
+          "oklch(86% 0.068 255)",
+          "oklch(95% 0.047 255)"
+        ]
+      },
+      "sky-day-mid": {
+        "role": "sky",
+        "displayName": "Day Sky, middle",
+        "canonical": "oklch(63.7% 0.122 249)",
+        "cssVar": "--sky-mid",
+        "tonalRamp": [
+          "oklch(15% 0.024 249)",
+          "oklch(27% 0.049 249)",
+          "oklch(39% 0.075 249)",
+          "oklch(51% 0.102 249)",
+          "oklch(63% 0.115 249)",
+          "oklch(75% 0.089 249)",
+          "oklch(86% 0.064 249)",
+          "oklch(95% 0.044 249)"
+        ]
+      },
+      "sky-day-low": {
+        "role": "sky",
+        "displayName": "Day Sky, horizon",
+        "canonical": "oklch(93.5% 0.027 234)",
+        "cssVar": "--sky-low",
+        "tonalRamp": [
+          "oklch(15% 0.005 234)",
+          "oklch(27% 0.011 234)",
+          "oklch(39% 0.017 234)",
+          "oklch(51% 0.023 234)",
+          "oklch(63% 0.026 234)",
+          "oklch(75% 0.020 234)",
+          "oklch(86% 0.014 234)",
+          "oklch(95% 0.010 234)"
+        ]
+      },
+      "sky-night-top": {
+        "role": "sky",
+        "displayName": "Night Sky, zenith",
+        "canonical": "oklch(11.8% 0.024 268)",
+        "cssVar": "--sky-top",
+        "tonalRamp": [
+          "oklch(15% 0.005 268)",
+          "oklch(27% 0.010 268)",
+          "oklch(39% 0.015 268)",
+          "oklch(51% 0.020 268)",
+          "oklch(63% 0.023 268)",
+          "oklch(75% 0.017 268)",
+          "oklch(86% 0.013 268)",
+          "oklch(95% 0.009 268)"
+        ],
+        "note": "Value of the same custom property under [data-theme=\"dark\"]."
+      },
+      "sky-night-mid": {
+        "role": "sky",
+        "displayName": "Night Sky, middle",
+        "canonical": "oklch(15.4% 0.034 279)",
+        "cssVar": "--sky-mid",
+        "tonalRamp": [
+          "oklch(15% 0.007 279)",
+          "oklch(27% 0.014 279)",
+          "oklch(39% 0.021 279)",
+          "oklch(51% 0.028 279)",
+          "oklch(63% 0.032 279)",
+          "oklch(75% 0.025 279)",
+          "oklch(86% 0.018 279)",
+          "oklch(95% 0.012 279)"
+        ],
+        "note": "Value of the same custom property under [data-theme=\"dark\"]."
+      },
+      "sky-night-low": {
+        "role": "sky",
+        "displayName": "Night Sky, horizon",
+        "canonical": "oklch(18.0% 0.041 310)",
+        "cssVar": "--sky-low",
+        "tonalRamp": [
+          "oklch(15% 0.008 310)",
+          "oklch(27% 0.016 310)",
+          "oklch(39% 0.025 310)",
+          "oklch(51% 0.034 310)",
+          "oklch(63% 0.039 310)",
+          "oklch(75% 0.030 310)",
+          "oklch(86% 0.022 310)",
+          "oklch(95% 0.015 310)"
+        ],
+        "note": "Value of the same custom property under [data-theme=\"dark\"]."
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Opening title",
+        "purpose": "The name as the film's main title, on a letter-tight inline-block plate. Index first screen only."
+      },
+      "headline": {
+        "displayName": "Section title",
+        "purpose": "Section titles; cut in on opacity as they arrive."
+      },
+      "headline-case-study": {
+        "displayName": "Case-study title",
+        "purpose": "The case study's own title, max 19em."
+      },
+      "title": {
+        "displayName": "Scene title",
+        "purpose": "Project (scene) titles."
+      },
+      "title-sm": {
+        "displayName": "Scene title, small",
+        "purpose": "Secondary projects and playground items."
+      },
+      "credit-title": {
+        "displayName": "Credit title",
+        "purpose": "Job and contact titles in the credit roll."
+      },
+      "body": {
+        "displayName": "Reading",
+        "purpose": "Reading text on strips, max 36rem."
+      },
+      "body-lg": {
+        "displayName": "Reading, large",
+        "purpose": "Lead-in reading text, max 34rem."
+      },
+      "quote": {
+        "displayName": "Motto",
+        "purpose": "The motto on its band, 30ch, gold quotes."
+      },
+      "label": {
+        "displayName": "Credit caps",
+        "purpose": "Credits, nav, switch, form labels; uppercase."
+      },
+      "label-action": {
+        "displayName": "Action caps",
+        "purpose": "Action labels; uppercase."
+      },
+      "label-slate": {
+        "displayName": "Slate caps",
+        "purpose": "The bottom slate; uppercase."
+      }
+    },
+    "shadows": [],
+    "rings": [
+      {
+        "name": "focus-ring",
+        "value": "outline: 2px solid var(--gold); outline-offset: 3px; box-shadow: 0 0 0 7px var(--band)",
+        "purpose": "Every control; inside .bar: outline-offset -3px, no ring; fields: offset 2px, no ring."
+      },
+      {
+        "name": "line-action-hairline",
+        "value": "box-shadow: inset 0 0 0 1.5px var(--ink-soft)",
+        "purpose": "Outline for .act--line. A border device, not elevation."
+      },
+      {
+        "name": "dialog-backdrop",
+        "value": "rgb(3 4 9 / 0.8); var(--band) under prefers-reduced-transparency",
+        "purpose": "The only translucent surface."
+      }
+    ],
+    "motion": [
+      {
+        "name": "cut",
+        "value": "opacity 120ms linear",
+        "purpose": "Section titles cut in as they arrive (site.js adds .cuts/.in). Opacity only, never travel. Off under reduced motion."
+      },
+      {
+        "name": "hover",
+        "value": "none (instant)",
+        "purpose": "Every hover and state swap switches instantly."
+      },
+      {
+        "name": "slate-switch",
+        "value": "scene top passes 55% of viewport height",
+        "purpose": "When the slate and active nav item change to the next scene."
+      },
+      {
+        "name": "playhead",
+        "value": "transform: scaleX(scroll progress)",
+        "purpose": "2px gold bar on the slate's top edge tracking page progress."
+      },
+      {
+        "name": "sky",
+        "value": "sky.js slow rotation around a pivot below the screen; scroll adds turn",
+        "purpose": "The world's only continuous motion; holds still under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "menu",
+        "value": "max-width: 68.749em",
+        "purpose": "Nav folds into the Menu button and panel."
+      },
+      {
+        "name": "two-column",
+        "value": "min-width: 56.25em",
+        "purpose": "Scenes 7fr/5fr, credit rows, takes, results, about."
+      },
+      {
+        "name": "phone",
+        "value": "max-width: 44.999em",
+        "purpose": "Opening drops the reel; title column full width."
+      },
+      {
+        "name": "shelf",
+        "value": "min-width: 43.75em",
+        "purpose": "Book cover beside its text."
+      },
+      {
+        "name": "narrow",
+        "value": "max-width: 29.999em",
+        "purpose": "Password row stacks."
+      },
+      {
+        "name": "tiny",
+        "value": "max-width: 23.749em",
+        "purpose": "Switch drops its 'Day' word."
+      },
+      {
+        "name": "tiniest",
+        "value": "max-width: 19.999em",
+        "purpose": "Switch shows only its track ('Night' kept for screen readers)."
+      },
+      {
+        "name": "credit-line",
+        "value": "@container .opening-titles (max-width: 24.999rem)",
+        "purpose": "Credit line breaks before the place name and drops the dot."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Subtitle Strip",
+      "kind": "custom",
+      "refersTo": "strip",
+      "description": "Band-ink plate around any words on the sky, cloned per line.",
+      "html": "<div class=\"ds-sky\"><p class=\"ds-say\"><span class=\"ds-s\">Turning paper forms into digital ones, set on a strip so it reads over cloud and stars.</span></p></div>",
+      "css": ":host{--band:#05070f;--band-raised:#10141e;--ink:#f5f1e9;--ink-soft:#b9b2a5;--rule:#323845;--gold:#f29e42;--error:#ffa494;font-family:Archivo,system-ui,sans-serif;color:#f5f1e9} .ds-sky{padding:2rem;background:linear-gradient(180deg,#0a4a8f,#4a90d2 62%,#d9edf9)} .ds-say{margin:0;max-width:22rem;font-size:1.0625rem;line-height:1.55} .ds-s{background:var(--band);color:var(--ink);padding:.12em .42em;-webkit-box-decoration-break:clone;box-decoration-break:clone}"
+    },
+    {
+      "name": "Action",
+      "kind": "button",
+      "refersTo": "action",
+      "description": "Default action: credit caps on band ink, gold icon; hover fills gold.",
+      "html": "<a class=\"ds-act\" href=\"#\">View résumé <svg viewBox=\"0 0 16 16\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M2.5 8h10.5M9.5 4.5 13 8l-3.5 3.5\"/></svg></a>",
+      "css": ":host{--band:#05070f;--band-raised:#10141e;--ink:#f5f1e9;--ink-soft:#b9b2a5;--rule:#323845;--gold:#f29e42;--error:#ffa494;font-family:Archivo,system-ui,sans-serif;color:#f5f1e9} .ds-act{display:inline-flex;align-items:center;gap:.65em;min-height:2.75rem;padding:.65rem 1rem .65rem 1.1rem;border:0;border-radius:0;background:var(--band);color:var(--ink);font:inherit;font-size:.875rem;font-weight:660;line-height:1.2;font-stretch:75%;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer} .ds-act svg{color:var(--gold)} .ds-act:hover{background:var(--gold);color:var(--band)} .ds-act:hover svg{color:currentColor} .ds-act:focus-visible{outline:2px solid var(--gold);outline-offset:3px;box-shadow:0 0 0 7px var(--band)}"
+    },
+    {
+      "name": "Lead Action",
+      "kind": "button",
+      "refersTo": "action-lead",
+      "description": "The one leading action per group: gold fill, band-ink label; hover turns bone.",
+      "html": "<a class=\"ds-act ds-act--lead\" href=\"#\">See the work <svg viewBox=\"0 0 16 16\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M2.5 8h10.5M9.5 4.5 13 8l-3.5 3.5\"/></svg></a>",
+      "css": ":host{--band:#05070f;--band-raised:#10141e;--ink:#f5f1e9;--ink-soft:#b9b2a5;--rule:#323845;--gold:#f29e42;--error:#ffa494;font-family:Archivo,system-ui,sans-serif;color:#f5f1e9} .ds-act{display:inline-flex;align-items:center;gap:.65em;min-height:2.75rem;padding:.65rem 1rem .65rem 1.1rem;border:0;border-radius:0;background:var(--band);color:var(--ink);font:inherit;font-size:.875rem;font-weight:660;line-height:1.2;font-stretch:75%;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer} .ds-act svg{color:var(--gold)} .ds-act:hover{background:var(--gold);color:var(--band)} .ds-act:hover svg{color:currentColor} .ds-act:focus-visible{outline:2px solid var(--gold);outline-offset:3px;box-shadow:0 0 0 7px var(--band)} .ds-act--lead{background:var(--gold);color:var(--band)} .ds-act--lead svg{color:currentColor} .ds-act--lead:hover{background:var(--ink);color:var(--band)}"
+    },
+    {
+      "name": "Line Action",
+      "kind": "button",
+      "refersTo": "action",
+      "description": "Secondary action on ink pages (lock tool): inset dust hairline.",
+      "html": "<button class=\"ds-act ds-act--line\" type=\"button\">Copy result</button>",
+      "css": ":host{--band:#05070f;--band-raised:#10141e;--ink:#f5f1e9;--ink-soft:#b9b2a5;--rule:#323845;--gold:#f29e42;--error:#ffa494;font-family:Archivo,system-ui,sans-serif;color:#f5f1e9} .ds-act{display:inline-flex;align-items:center;gap:.65em;min-height:2.75rem;padding:.65rem 1rem .65rem 1.1rem;border:0;border-radius:0;background:var(--band);color:var(--ink);font:inherit;font-size:.875rem;font-weight:660;line-height:1.2;font-stretch:75%;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer} .ds-act svg{color:var(--gold)} .ds-act:hover{background:var(--gold);color:var(--band)} .ds-act:hover svg{color:currentColor} .ds-act:focus-visible{outline:2px solid var(--gold);outline-offset:3px;box-shadow:0 0 0 7px var(--band)} .ds-act--line{box-shadow:inset 0 0 0 1.5px var(--ink-soft)}"
+    },
+    {
+      "name": "Password Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Raised-ink field with credit-cap label; gold border on focus; Ember error line.",
+      "html": "<div class=\"ds-wrap\"><label class=\"ds-label\" for=\"ds-pw\">Password</label><input id=\"ds-pw\" class=\"ds-field\" type=\"password\"><p class=\"ds-err\">That password didn't work. Try again.</p></div>",
+      "css": ":host{--band:#05070f;--band-raised:#10141e;--ink:#f5f1e9;--ink-soft:#b9b2a5;--rule:#323845;--gold:#f29e42;--error:#ffa494;font-family:Archivo,system-ui,sans-serif;color:#f5f1e9} .ds-wrap{background:var(--band);padding:1.25rem} .ds-label{display:block;margin:0 0 .5rem;font-size:.8125rem;font-weight:650;font-stretch:75%;letter-spacing:.14em;text-transform:uppercase} .ds-field{width:100%;min-height:2.75rem;padding:.65rem .85rem;border:1.5px solid var(--ink-soft);border-radius:0;background:var(--band-raised);color:var(--ink);font:inherit} .ds-field:focus-visible{border-color:var(--gold);outline:2px solid var(--gold);outline-offset:2px} .ds-err{margin:.6rem 0 0;font-size:.9375rem;color:var(--error)}"
+    },
+    {
+      "name": "Top Band Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Wordmark, credit-cap sections with gold active label and 3px bar, Day/Night switch.",
+      "html": "<header class=\"ds-bar\"><a class=\"ds-wm\" href=\"#\">Krisha</a><nav class=\"ds-nav\"><a href=\"#\">Intro</a><a class=\"ds-on\" href=\"#\" aria-current=\"true\">My Work</a><a href=\"#\">Experience</a><a href=\"#\">Contact</a></nav><button class=\"ds-sw\" role=\"switch\" aria-checked=\"true\" type=\"button\"><span>Day</span><span class=\"ds-tr\"><span class=\"ds-th\"></span></span><span class=\"ds-cur\">Night</span></button></header>",
+      "css": ":host{--band:#05070f;--band-raised:#10141e;--ink:#f5f1e9;--ink-soft:#b9b2a5;--rule:#323845;--gold:#f29e42;--error:#ffa494;font-family:Archivo,system-ui,sans-serif;color:#f5f1e9} .ds-bar{display:flex;align-items:center;gap:1.5rem;height:3.5rem;padding:0 1.25rem;background:var(--band)} .ds-wm{color:var(--ink);font-size:1.1875rem;font-stretch:125%;font-weight:820;letter-spacing:-.015em;text-decoration:none} .ds-wm:hover{color:var(--gold)} .ds-nav{display:flex;gap:1.2rem;margin-inline-start:auto;align-self:stretch} .ds-nav a{position:relative;display:flex;align-items:center;color:var(--ink-soft);font-size:.8125rem;font-weight:620;font-stretch:75%;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap} .ds-nav a:hover{color:var(--ink)} .ds-nav a.ds-on{color:var(--gold)} .ds-nav a.ds-on::after{content:'';position:absolute;left:0;right:.14em;bottom:0;height:3px;background:var(--gold)} .ds-nav a:focus-visible,.ds-sw:focus-visible{outline:2px solid var(--gold);outline-offset:-3px} .ds-sw{display:flex;align-items:center;gap:.55rem;min-height:2.75rem;border:0;background:none;color:var(--ink-soft);font:inherit;font-size:.8125rem;font-weight:620;font-stretch:75%;letter-spacing:.14em;text-transform:uppercase;cursor:pointer} .ds-cur{color:var(--ink)} .ds-tr{position:relative;width:2.375rem;height:1.25rem;border:1.5px solid var(--ink-soft)} .ds-sw:hover .ds-tr{border-color:var(--ink)} .ds-th{position:absolute;top:2px;right:2px;width:calc(1.25rem - 7px);height:calc(1.25rem - 7px);background:var(--gold)}"
+    },
+    {
+      "name": "Slate",
+      "kind": "custom",
+      "refersTo": "slate",
+      "description": "Bottom band naming the current scene, gold key, 2px gold playhead.",
+      "html": "<div class=\"ds-slate\"><span class=\"ds-ph\"></span><span class=\"ds-k\">Scene</span><span>My Work</span></div>",
+      "css": ":host{--band:#05070f;--band-raised:#10141e;--ink:#f5f1e9;--ink-soft:#b9b2a5;--rule:#323845;--gold:#f29e42;--error:#ffa494;font-family:Archivo,system-ui,sans-serif;color:#f5f1e9} .ds-slate{position:relative;display:flex;align-items:center;gap:.9rem;height:2.25rem;padding:0 1.25rem;background:var(--band);color:var(--ink);font-size:.75rem;font-weight:620;font-stretch:75%;line-height:1;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;overflow:hidden} .ds-k{color:var(--gold)} .ds-ph{position:absolute;inset:0 0 auto;height:2px;background:var(--gold);transform-origin:0 50%;transform:scaleX(.4)}"
+    },
+    {
+      "name": "Reel Credit",
+      "kind": "custom",
+      "refersTo": "strip",
+      "description": "Opening reel entry: project title on a strip with a dust credit key; hover goes gold instantly.",
+      "html": "<div class=\"ds-sky\"><a class=\"ds-reel\" href=\"#\"><span class=\"ds-s\"><span class=\"ds-t\">Dr. Sharan's Clinic</span><span class=\"ds-rk\">Website</span></span></a></div>",
+      "css": ":host{--band:#05070f;--band-raised:#10141e;--ink:#f5f1e9;--ink-soft:#b9b2a5;--rule:#323845;--gold:#f29e42;--error:#ffa494;font-family:Archivo,system-ui,sans-serif;color:#f5f1e9} .ds-sky{padding:2rem;text-align:end;background:linear-gradient(180deg,#03050e,#090a1a 62%,#170c1f)} .ds-reel{display:inline-block;color:var(--ink);text-decoration:none} .ds-s{background:var(--band);padding:.12em .42em;box-decoration-break:clone;-webkit-box-decoration-break:clone} .ds-t{font-weight:640} .ds-rk{margin-inline-start:.7em;font-size:.75rem;font-weight:620;font-stretch:75%;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)} .ds-reel:hover .ds-s{background:var(--gold);color:var(--band)} .ds-reel:hover .ds-rk{color:var(--band)} .ds-reel:focus-visible{outline:2px solid var(--gold);outline-offset:3px;box-shadow:0 0 0 7px var(--band)}"
+    },
+    {
+      "name": "Placeholder",
+      "kind": "card",
+      "refersTo": "placeholder",
+      "description": "Plainly marked stand-in for a missing fact: dashed gold border, gold key, plain sentence.",
+      "html": "<p class=\"ds-todo\"><span class=\"ds-todo-k\">Placeholder: source for the 40%</span>Still to add: how many support queries came in before the redesign, how many after, and the period they were counted over.</p>",
+      "css": ":host{--band:#05070f;--band-raised:#10141e;--ink:#f5f1e9;--ink-soft:#b9b2a5;--rule:#323845;--gold:#f29e42;--error:#ffa494;font-family:Archivo,system-ui,sans-serif;color:#f5f1e9} .ds-todo{width:fit-content;max-width:40rem;margin:0;padding:.75rem 1rem;border:1.5px dashed var(--gold);background:var(--band);color:var(--ink);font-size:.9375rem;line-height:1.5} .ds-todo-k{display:block;margin-bottom:.2rem;font-size:.75rem;font-weight:650;font-stretch:75%;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Opening Titles",
+    "overview": "The portfolio is the opening of a film shot on Krisha's own sky. The sky that sky.js draws, photographic clouds by day and a WebGL Milky Way over glowing hills by night, turning slowly around a pivot below the screen, is the picture. Nothing covers it with frosted panels. Two solid letterbox bands in near-black ink frame it: a top band carrying the wordmark, the sections and the Day/Night switch, and a bottom slate naming the scene you are in, with a gold playhead along its top edge. The scroll is the reel.\n\nEvery word that crosses the sky sits on a tight ink strip, like a burned-in subtitle, so it reads over the brightest cloud and the densest stars alike. One family, Archivo variable, does every job by changing width: expanded and heavy for titles, semi-condensed tracked capitals for credits, normal width for reading. One accent, horizon gold, lifted from the glow behind the hills in the night shader, appears only on bands and plates. Corners are square; there are no shadows and no blur. Motion is cuts, never slides.\n\nDay and Night share the same bands, plates, ink and gold; the theme changes only the sky behind them. Rejected outright: frosted cards over a backdrop, panels, card grids, chips, pills, numbered sections, labels above headings, and the owner's studio look (white paper, green and blue pens).",
+    "keyCharacteristics": [
+      "The sky is the picture; ink bands frame it like a letterboxed film.",
+      "Text on the sky always sits on a letter-tight band-ink strip.",
+      "One variable family, three widths: 125% titles, 75% credits, 100% reading.",
+      "One accent, horizon gold, only on ink.",
+      "Square corners, no shadows, no blur; a single translucent surface (the dialog backdrop).",
+      "Cuts, never slides: titles cut in on opacity alone; hovers switch instantly."
+    ],
+    "rules": [
+      {
+        "name": "The Gold Only On Ink Rule",
+        "body": "Horizon gold never touches the sky directly. It appears on a band, on a strip, or as a fill under band-ink text.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Ink For Both Skies Rule",
+        "body": "Bands, plates, type and accent are identical in Day and Night. A theme is a sky, not a palette.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Widths Rule",
+        "body": "Hierarchy is carried by width as much as size: 125% titles, 112–118% sub-titles, 100% reading, 75% credits. No second typeface.",
+        "section": "typography"
+      },
+      {
+        "name": "The Credit Follows The Title Rule",
+        "body": "Credit lines sit under or beside the thing they credit, never above a heading as a kicker.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Sideways Scroll Rule",
+        "body": "No page scrolls horizontally at any width or text size. Title minimums are capped by screen width, long words break, and the nav folds rather than wraps.",
+        "section": "layout"
+      },
+      {
+        "name": "The Plate Not Panel Rule",
+        "body": "Ink is applied as tight strips around words, or as full-width bands. Never as a frosted card floating over the sky.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** put every word that crosses the sky on a band-ink strip (`box-decoration-break: clone`).",
+      "**Do** keep horizon gold as the only accent, and only on ink bands, plates and fills.",
+      "**Do** carry hierarchy with Archivo's width axis: 125% titles, 75% tracked capitals for credits, 100% for reading.",
+      "**Do** keep the universe sky (day clouds, night Milky Way, slow turn around a pivot below the screen) as the picture behind every page except the lock tool.",
+      "**Do** mark any missing fact or image with a plainly worded placeholder that says exactly what is missing.",
+      "**Do** keep the case-study wording exactly as written; only its layout may change.",
+      "**Do** self-host fonts in fonts/ as latin and latin-ext woff2.",
+      "**Do** cache-bust every changed browser asset with `?v=` set to the first 8 hex characters of its SHA-256, on every page that loads it, in the same edit.",
+      "**Do** keep touch targets at least 2.75rem and focus visible with the gold-and-ink ring."
+    ],
+    "donts": [
+      "**Don't** invent figures, quotes, clients, metrics or claims about Krisha.",
+      "**Don't** cover the sky with frosted panels, cards, chips or pills, or use blur or shadows for depth.",
+      "**Don't** round corners.",
+      "**Don't** set labels above headings or number sections.",
+      "**Don't** animate with slides or travel; cut, on opacity only.",
+      "**Don't** adopt the owner's studio look (white paper, green and blue pens).",
+      "**Don't** load Google Fonts or any remote font.",
+      "**Don't** let any page scroll sideways, or let the nav wrap.",
+      "**Don't** let the Day/Night theme change anything but the sky."
+    ]
+  }
+}

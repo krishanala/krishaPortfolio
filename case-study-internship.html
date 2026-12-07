@@ -2,11 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Reduced Support Queries by 40% — Krisha</title>
 <meta name="description" content="Case study: redesigning navigation for an audio-visual tech brand, reducing support queries by 40%.">
+<meta name="theme-color" content="#05070f">
 
 <script>
+  // Set the theme before the page paints, so there's no flash of the wrong sky.
   (function () {
     var theme = null;
     try { theme = localStorage.getItem('theme'); } catch (e) {}
@@ -17,506 +19,187 @@
   })();
 </script>
 
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Public+Sans:wght@400;500;600&display=swap');
+<link rel="preload" href="fonts/archivo-latin.woff2?v=e3a28ead" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=32771881">
 
-  :root {
-    color-scheme: light;
-    --paper: #eef6fc;
-    --card: #f9fcff;
-    --ink: #142530;
-    --ink-soft: #465b6c;
-    --clay: #2f8fd1;
-    --accent-text: #17598a;
-    --on-accent: #ffffff;
-    --line: #cfe3f0;
-    --nook-1: #dcefff;
-    --nook-2: #bfdff5;
-    --shadow-rgb: 20, 60, 90;
-    --max: 760px;
+<!--
+  HOW TO EDIT THIS PAGE
+  Edit the words directly. Every line that sits on the sky is wrapped in
+  <span class="s">…</span> (the dark subtitle strip); keep that wrapper when
+  you change a line, or copy a nearby line. Each <section data-scene="…">
+  names the scene shown in the bottom slate.
 
-    /* frosted-glass panels that sit over the cloud background */
-    --glass: rgba(249, 252, 255, 0.84);
-    --glass-edge: rgba(255, 255, 255, 0.7);
-    --blur: blur(18px) saturate(1.3);
-
-    /* sky shown before sky.js draws the clouds or the Milky Way */
-    --sky-top: #0d5695;
-    --sky-bottom: #4591d2;
-  }
-
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --paper: #0f1a24;
-    --card: #152331;
-    --ink: #eaf3fa;
-    --ink-soft: #93aabd;
-    --clay: #5fb0e8;
-    --accent-text: #5fb0e8;
-    --on-accent: #0f1a24;
-    --line: #22394c;
-    --nook-1: #1c2f40;
-    --nook-2: #142230;
-    --shadow-rgb: 0, 0, 0;
-    --glass: rgba(18, 28, 44, 0.82);
-    --glass-edge: rgba(255, 255, 255, 0.07);
-    --sky-top: #03060f;
-    --sky-bottom: #120a1d;
-  }
-
-  * { box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    font-size: 17px;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-    transition: background-color 0.3s ease, color 0.3s ease;
-  }
-
-  /* Plain sky gradient. sky.js draws the clouds (light) or the Milky Way (dark) above it. */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background: linear-gradient(to bottom, var(--sky-top), var(--sky-bottom) 65%);
-    z-index: -3;
-    pointer-events: none;
-  }
-
-  .glass {
-    background: var(--glass);
-    -webkit-backdrop-filter: var(--blur);
-    backdrop-filter: var(--blur);
-    border: 1px solid var(--glass-edge);
-    box-shadow: 0 14px 34px rgba(var(--shadow-rgb), 0.1);
-  }
-
-  a { color: inherit; }
-
-  a:focus-visible,
-  button:focus-visible {
-    outline: 2px solid var(--accent-text);
-    outline-offset: 3px;
-  }
-
-  .topbar {
-    position: sticky;
-    top: 0.75rem;
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    max-width: var(--max);
-    margin: 0.75rem auto 0;
-    padding: 0.7rem 0.9rem 0.7rem 1.3rem;
-    border-radius: 999px;
-  }
-
-  .back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    text-decoration: none;
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: var(--ink);
-  }
-
-  .back-link svg {
-    width: 16px;
-    height: 16px;
-  }
-
-  .theme-toggle {
-    position: relative;
-    flex-shrink: 0;
-    width: 44px;
-    height: 24px;
-    border-radius: 999px;
-    border: none;
-    background: var(--ink-soft);
-    padding: 3px;
-    cursor: pointer;
-    transition: background 0.25s ease;
-  }
-
-  .theme-toggle[aria-checked="true"] {
-    background: var(--accent-text);
-  }
-
-  .toggle-thumb {
-    display: block;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: var(--paper);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-    transition: transform 0.25s ease;
-  }
-
-  .theme-toggle[aria-checked="true"] .toggle-thumb {
-    transform: translateX(20px);
-  }
-
-  .wrap {
-    max-width: var(--max);
-    margin: 1.5rem auto 3rem;
-    padding: 3rem 3rem 3.5rem;
-    border-radius: 30px;
-  }
-
-  @media (max-width: 800px) {
-    .topbar,
-    .wrap {
-      margin-left: 0.75rem;
-      margin-right: 0.75rem;
-    }
-    .wrap {
-      padding: 2.2rem 1.4rem 2.6rem;
-      border-radius: 25px;
-    }
-  }
-
-  .eyebrow {
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--accent-text);
-    margin: 0 0 0.6rem;
-  }
-
-  h1 {
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 600;
-    font-size: clamp(1.9rem, 5vw, 2.5rem);
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-    margin: 0 0 1.6rem;
-  }
-
-  .meta-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-bottom: 2.6rem;
-  }
-
-  .meta-chip {
-    background: var(--nook-1);
-    border: 1px solid var(--line);
-    color: var(--ink);
-    font-size: 0.85rem;
-    padding: 0.4rem 0.85rem;
-    border-radius: 999px;
-  }
-
-  .meta-chip strong {
-    font-weight: 600;
-  }
-
-  h2 {
-    position: relative;
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 500;
-    font-size: 1.3rem;
-    margin: 2.8rem 0 1.2rem;
-    padding-bottom: 0.55rem;
-  }
-
-  h2:first-of-type {
-    margin-top: 0;
-  }
-
-  h2::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 30px;
-    height: 3px;
-    border-radius: 3px;
-    background: var(--clay);
-  }
-
-  h3 {
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 500;
-    font-size: 1.05rem;
-    margin: 1.6rem 0 0.6rem;
-  }
-
-  h3:first-of-type {
-    margin-top: 0;
-  }
-
-  p {
-    color: var(--ink-soft);
-    margin: 0 0 0.9rem;
-  }
-
-  ul.case-list {
-    margin: 0 0 0.9rem;
-    padding-left: 1.15rem;
-    color: var(--ink-soft);
-  }
-
-  ul.case-list li {
-    margin-bottom: 0.4rem;
-  }
-
-  ul.case-list li:last-child {
-    margin-bottom: 0;
-  }
-
-  ul.case-list strong {
-    color: var(--ink);
-    font-weight: 600;
-  }
-
-  figure {
-    margin: 1.6rem 0;
-  }
-
-  figure img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 20px;
-    box-shadow: 0 14px 30px rgba(var(--shadow-rgb), 0.14);
-  }
-
-  figcaption {
-    margin-top: 0.7rem;
-    font-size: 0.85rem;
-    color: var(--ink-soft);
-    text-align: center;
-  }
-
-  hr {
-    border: none;
-    height: 1px;
-    margin: 3rem 0;
-    background: linear-gradient(to right, transparent, var(--line) 18%, var(--line) 82%, transparent);
-  }
-
-  .result-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 1rem;
-    margin: 0 0 0.5rem;
-  }
-
-  .result-card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 1.1rem 1.2rem;
-  }
-
-  .result-card h3 {
-    margin: 0 0 0.6rem;
-    font-size: 1rem;
-  }
-
-  .result-card ul.case-list {
-    margin: 0;
-    font-size: 0.94rem;
-  }
-
-  .end-note {
-    margin-top: 3.5rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--line);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-
-  .end-note a {
-    font-weight: 600;
-    color: var(--accent-text);
-    text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 3px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    body, .theme-toggle, .toggle-thumb { transition: none; }
-  }
-
-  /* Solid panels for people who turn transparency off, or browsers without blur. */
-  @media (prefers-reduced-transparency: reduce) {
-    :root { --glass: var(--card); }
-  }
-
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    :root { --glass: var(--card); }
-  }
-</style>
+  The dashed box under the title marks the source of the 40% figure as
+  still to come. Once you have it (support queries before the redesign,
+  after it, and the period counted), add it to the Results section and
+  delete the dashed box.
+-->
 </head>
 <body>
 
-<div class="topbar glass">
-  <a class="back-link" href="index.html#work">
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>
-    Back to My Work
-  </a>
-  <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode">
-    <span class="toggle-thumb" aria-hidden="true"></span>
+<a class="skip-link act act--lead" href="#main">Skip to content</a>
+
+<header class="bar" id="bar">
+  <a class="back-link" href="index.html#work"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M13.5 8H3M6.5 4.5 3 8l3.5 3.5"/></svg>Back to My Work</a>
+  <button class="switch switch--end" id="themeToggle" type="button" role="switch" aria-checked="false" aria-labelledby="themeLabel">
+    <span class="switch-day" aria-hidden="true">Day</span>
+    <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+    <span class="switch-night" id="themeLabel">Night</span>
   </button>
-</div>
+</header>
 
-<div class="wrap glass">
-  <p class="eyebrow">Internship case study</p>
-  <h1>Reduced Support Queries by 40% for an Audio-Visual Tech Brand</h1>
+<main id="main" tabindex="-1">
 
-  <div class="meta-row">
-    <span class="meta-chip"><strong>Timeline:</strong> Mar 2024 – Jun 2024</span>
-    <span class="meta-chip"><strong>Client:</strong> Audio-Visual Technology Company</span>
-    <span class="meta-chip"><strong>Role:</strong> Product Designer (Internship), Zensite</span>
-  </div>
+  <header class="cs-head wrap" id="top" data-scene="Case study">
+    <h1 class="cs-title"><span class="s">Reduced Support Queries by 40% for an Audio-Visual Tech Brand</span></h1>
+    <p class="cr cr--gold"><span class="s">Internship case study</span></p>
+    <p class="cr cr--ink cs-meta"><span class="s"><strong>Timeline:</strong> Mar 2024 – Jun 2024</span></p>
+    <p class="cr cr--ink cs-meta"><span class="s"><strong>Client:</strong> Audio-Visual Technology Company</span></p>
+    <p class="cr cr--ink cs-meta"><span class="s"><strong>Role:</strong> Product Designer (Internship), Zensite</span></p>
+    <p class="todo"><span class="todo-k">Placeholder: source for the 40%</span>Still to add: how many support queries came in before the redesign, how many after, and the period they were counted over.</p>
+  </header>
 
-  <h2>Introduction</h2>
-  <ul class="case-list">
-    <li><strong>Objective:</strong> Redesign the website to reduce drop-off rates and improve user navigation.</li>
-  </ul>
+  <section class="cs-sec wrap" id="introduction" data-scene="Introduction" aria-labelledby="introduction-title">
+    <h2 class="sec-title" id="introduction-title"><span class="s">Introduction</span></h2>
+    <ul class="lines">
+      <li><span class="s"><strong>Objective:</strong> Redesign the website to reduce drop-off rates and improve user navigation.</span></li>
+    </ul>
+  </section>
 
-  <h2>Problem statement</h2>
-  <ul class="case-list">
-    <li>Users reported difficulty navigating the website</li>
-    <li>High drop-off rates affecting conversions</li>
-    <li>Poor user engagement and retention</li>
-    <li>Navigation complexity creating user frustration</li>
-  </ul>
+  <section class="cs-sec wrap" id="problem" data-scene="Problem statement" aria-labelledby="problem-title">
+    <h2 class="sec-title" id="problem-title"><span class="s">Problem statement</span></h2>
+    <ul class="lines">
+      <li><span class="s">Users reported difficulty navigating the website</span></li>
+      <li><span class="s">High drop-off rates affecting conversions</span></li>
+      <li><span class="s">Poor user engagement and retention</span></li>
+      <li><span class="s">Navigation complexity creating user frustration</span></li>
+    </ul>
+  </section>
 
-  <h2>Research</h2>
+  <section class="cs-sec wrap" id="research" data-scene="Research" aria-labelledby="research-title">
+    <h2 class="sec-title" id="research-title"><span class="s">Research</span></h2>
 
-  <h3>Competitive analysis</h3>
-  <ul class="case-list">
-    <li>Analyzed industry-leading AV technology websites</li>
-    <li>Identified navigation best practices</li>
-    <li>Documented successful user flow patterns</li>
-  </ul>
+    <h3 class="scene-title scene-title--sm"><span class="s">Competitive analysis</span></h3>
+    <ul class="lines">
+      <li><span class="s">Analyzed industry-leading AV technology websites</span></li>
+      <li><span class="s">Identified navigation best practices</span></li>
+      <li><span class="s">Documented successful user flow patterns</span></li>
+    </ul>
 
-  <h3>User research</h3>
-  <ul class="case-list">
-    <li>Conducted user interviews about navigation pain points</li>
-    <li>Analyzed user behavior and interaction data</li>
-    <li>Gathered feedback on current website performance</li>
-  </ul>
+    <h3 class="scene-title scene-title--sm"><span class="s">User research</span></h3>
+    <ul class="lines">
+      <li><span class="s">Conducted user interviews about navigation pain points</span></li>
+      <li><span class="s">Analyzed user behavior and interaction data</span></li>
+      <li><span class="s">Gathered feedback on current website performance</span></li>
+    </ul>
 
-  <h3>Key findings</h3>
-  <ul class="case-list">
-    <li>Complex menu structures confusing users</li>
-    <li>Inconsistent labeling and categorization</li>
-    <li>Lack of clear visual hierarchy</li>
-    <li>Users expect simplified, industry-standard navigation</li>
-  </ul>
+    <h3 class="scene-title scene-title--sm"><span class="s">Key findings</span></h3>
+    <ul class="lines">
+      <li><span class="s">Complex menu structures confusing users</span></li>
+      <li><span class="s">Inconsistent labeling and categorization</span></li>
+      <li><span class="s">Lack of clear visual hierarchy</span></li>
+      <li><span class="s">Users expect simplified, industry-standard navigation</span></li>
+    </ul>
+  </section>
 
-  <h2>Solution</h2>
+  <section class="cs-sec wrap" id="solution" data-scene="Solution" aria-labelledby="solution-title">
+    <h2 class="sec-title" id="solution-title"><span class="s">Solution</span></h2>
 
-  <h3>Navigation restructuring</h3>
-  <ul class="case-list">
-    <li>Simplified menu architecture based on user mental models</li>
-    <li>Created logical content groupings</li>
-    <li>Implemented consistent labeling system</li>
-    <li>Established clear visual hierarchy</li>
-  </ul>
+    <h3 class="scene-title scene-title--sm"><span class="s">Navigation restructuring</span></h3>
+    <ul class="lines">
+      <li><span class="s">Simplified menu architecture based on user mental models</span></li>
+      <li><span class="s">Created logical content groupings</span></li>
+      <li><span class="s">Implemented consistent labeling system</span></li>
+      <li><span class="s">Established clear visual hierarchy</span></li>
+    </ul>
 
-  <figure>
-    <img src="images/case-internship-1.jpg" alt="Three redesigned app screens: an affiliation page, a featured news page, and a security solutions landing page">
-    <figcaption>Restructured screens with simplified navigation and clearer content groupings.</figcaption>
-  </figure>
+    <figure class="cs-fig">
+      <div class="still">
+        <p class="still-missing">Picture missing: <code>images/case-internship-1.jpg</code></p>
+        <img src="images/case-internship-1.jpg" width="1407" height="1004" alt="Three redesigned app screens: an affiliation page, a featured news page, and a security solutions landing page" loading="lazy" onerror="this.remove()">
+      </div>
+      <figcaption class="say"><span class="s">Restructured screens with simplified navigation and clearer content groupings.</span></figcaption>
+    </figure>
 
-  <h3>User experience improvements</h3>
-  <ul class="case-list">
-    <li>Designed accessible interface elements</li>
-    <li>Added strategic interactive components</li>
-    <li>Created clear visual pathways for user tasks</li>
-    <li>Improved content scanability and readability</li>
-  </ul>
+    <h3 class="scene-title scene-title--sm"><span class="s">User experience improvements</span></h3>
+    <ul class="lines">
+      <li><span class="s">Designed accessible interface elements</span></li>
+      <li><span class="s">Added strategic interactive components</span></li>
+      <li><span class="s">Created clear visual pathways for user tasks</span></li>
+      <li><span class="s">Improved content scanability and readability</span></li>
+    </ul>
 
-  <h3>Information architecture</h3>
-  <ul class="case-list">
-    <li>Developed a comprehensive sitemap from research insights</li>
-    <li>Organized content by user priorities</li>
-    <li>Established logical page relationships</li>
-  </ul>
+    <h3 class="scene-title scene-title--sm"><span class="s">Information architecture</span></h3>
+    <ul class="lines">
+      <li><span class="s">Developed a comprehensive sitemap from research insights</span></li>
+      <li><span class="s">Organized content by user priorities</span></li>
+      <li><span class="s">Established logical page relationships</span></li>
+    </ul>
 
-  <figure>
-    <img src="images/case-internship-2.jpg" alt="Three more redesigned app screens: a case study page, a stats overview, and a step-by-step journey support page">
-    <figcaption>Sitemap and journey-support screens built from the research findings.</figcaption>
-  </figure>
+    <figure class="cs-fig">
+      <div class="still">
+        <p class="still-missing">Picture missing: <code>images/case-internship-2.jpg</code></p>
+        <img src="images/case-internship-2.jpg" width="1331" height="950" alt="Three more redesigned app screens: a case study page, a stats overview, and a step-by-step journey support page" loading="lazy" onerror="this.remove()">
+      </div>
+      <figcaption class="say"><span class="s">Sitemap and journey-support screens built from the research findings.</span></figcaption>
+    </figure>
+  </section>
 
-  <hr>
+  <section class="cs-sec wrap" id="results" data-scene="Results" aria-labelledby="results-title">
+    <h2 class="sec-title" id="results-title"><span class="s">Results</span></h2>
 
-  <h2>Results</h2>
-
-  <div class="result-grid">
-    <div class="result-card">
-      <h3>User feedback</h3>
-      <ul class="case-list">
-        <li>Significantly improved navigation experience</li>
-        <li>Reduced time-to-task completion</li>
-        <li>Higher user satisfaction scores</li>
-      </ul>
+    <div class="results">
+      <div>
+        <h3 class="scene-title scene-title--sm"><span class="s">User feedback</span></h3>
+        <ul class="lines">
+          <li><span class="s">Significantly improved navigation experience</span></li>
+          <li><span class="s">Reduced time-to-task completion</span></li>
+          <li><span class="s">Higher user satisfaction scores</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="scene-title scene-title--sm"><span class="s">Stakeholder response</span></h3>
+        <ul class="lines">
+          <li><span class="s">Positive reception of visual hierarchy improvements</span></li>
+          <li><span class="s">Approval of enhanced aesthetic and functionality</span></li>
+          <li><span class="s">Strong support for user-centered design approach</span></li>
+        </ul>
+      </div>
     </div>
-    <div class="result-card">
-      <h3>Stakeholder response</h3>
-      <ul class="case-list">
-        <li>Positive reception of visual hierarchy improvements</li>
-        <li>Approval of enhanced aesthetic and functionality</li>
-        <li>Strong support for user-centered design approach</li>
-      </ul>
+  </section>
+
+  <section class="cs-sec wrap" id="deliverables" data-scene="Deliverables" aria-labelledby="deliverables-title">
+    <h2 class="sec-title" id="deliverables-title"><span class="s">Deliverables</span></h2>
+    <ul class="lines">
+      <li><span class="s"><strong>Wireframes:</strong> Complete set for all key pages</span></li>
+      <li><span class="s"><strong>Interactive prototypes:</strong> Clickable navigation flows</span></li>
+      <li><span class="s"><strong>Design system:</strong> Component library and style guide</span></li>
+      <li><span class="s"><strong>User flow documentation:</strong> Optimized user journey maps</span></li>
+      <li><span class="s"><strong>Sitemap:</strong> Comprehensive information architecture</span></li>
+    </ul>
+
+    <figure class="cs-fig">
+      <div class="still">
+        <p class="still-missing">Picture missing: <code>images/case-internship-3.jpg</code></p>
+        <img src="images/case-internship-3.jpg" width="1001" height="671" alt="Team members collaborating around a table with laptops during the project" loading="lazy" onerror="this.remove()">
+      </div>
+      <figcaption class="say"><span class="s">Working through the redesign with the team at Zensite.</span></figcaption>
+    </figure>
+
+    <div class="cs-end">
+      <div class="acts">
+        <a class="act" href="index.html#work"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M13.5 8H3M6.5 4.5 3 8l3.5 3.5"/></svg>Back to My Work</a>
+        <a class="act act--lead" href="mailto:krishanalathamby@gmail.com">Get in touch<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M2.5 8h10.5M9.5 4.5 13 8l-3.5 3.5"/></svg></a>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <h2>Deliverables</h2>
-  <ul class="case-list">
-    <li><strong>Wireframes:</strong> Complete set for all key pages</li>
-    <li><strong>Interactive prototypes:</strong> Clickable navigation flows</li>
-    <li><strong>Design system:</strong> Component library and style guide</li>
-    <li><strong>User flow documentation:</strong> Optimized user journey maps</li>
-    <li><strong>Sitemap:</strong> Comprehensive information architecture</li>
-  </ul>
+</main>
 
-  <figure>
-    <img src="images/case-internship-3.jpg" alt="Team members collaborating around a table with laptops during the project">
-    <figcaption>Working through the redesign with the team at Zensite.</figcaption>
-  </figure>
+<p class="slate" aria-hidden="true"><span class="playhead" id="playhead"></span><span class="slate-k">Scene</span><span id="slateName">Case study</span></p>
 
-  <div class="end-note">
-    <a href="index.html#work">&larr; Back to My Work</a>
-    <a href="mailto:krishanalathamby@gmail.com">Get in touch</a>
-  </div>
-</div>
-
-<script>
-  var root = document.documentElement;
-  var toggle = document.getElementById('themeToggle');
-
-  function sync() {
-    toggle.setAttribute('aria-checked', root.getAttribute('data-theme') === 'dark' ? 'true' : 'false');
-  }
-
-  toggle.addEventListener('click', function () {
-    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
-    sync();
-  });
-  sync();
-</script>
-<script src="sky.js"></script>
+<script src="site.js?v=a6f077a3"></script>
+<script src="sky.js?v=9bc9c396"></script>
 
 </body>
 </html>

@@ -1,66 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="tool">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Case study locker</title>
-<style>
-  :root {
-    color-scheme: light;
-    --paper: #eef6fc;
-    --card: #f9fcff;
-    --ink: #142530;
-    --ink-soft: #52697c;
-    --accent: #17598a;
-    --error: #b3261e;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    line-height: 1.6;
-  }
-  main { max-width: 680px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
-  h1 { font-size: 1.6rem; margin: 0 0 0.5rem; }
-  .lede { color: var(--ink-soft); margin: 0 0 1.5rem; }
-  label { display: block; font-weight: 600; margin: 1.5rem 0 0.4rem; }
-  .help { font-size: 0.88rem; color: var(--ink-soft); margin: 0.35rem 0 0; }
-  textarea, input[type="password"] {
-    width: 100%;
-    font: inherit;
-    padding: 0.7rem 0.9rem;
-    border: 1px solid var(--ink-soft);
-    border-radius: 14px;
-    background: var(--card);
-    color: var(--ink);
-  }
-  textarea { min-height: 240px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85rem; }
-  #output { min-height: 120px; }
-  button {
-    font: inherit;
-    font-weight: 600;
-    padding: 0.7rem 1.3rem;
-    border-radius: 999px;
-    border: 1px solid var(--accent);
-    background: var(--accent);
-    color: #ffffff;
-    cursor: pointer;
-    margin-top: 1.4rem;
-  }
-  button.secondary { background: transparent; color: var(--accent); }
-  button:disabled { opacity: 0.6; cursor: progress; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .status { min-height: 1.5em; margin: 0.8rem 0 0; font-size: 0.92rem; }
-  .status.error { color: var(--error); }
-  ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
-  code { font-size: 0.85em; background: var(--card); padding: 0.1rem 0.35rem; border-radius: 6px; }
-</style>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#05070f">
+<link rel="preload" href="fonts/archivo-latin.woff2?v=e3a28ead" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=32771881">
+<!--
+  Krisha's own tool for encrypting the "Digitizing forms" case study. It is
+  not linked from the site, and the robots tag above keeps it out of search
+  results. It uses the site's fonts and colours (site.css) but no sky.
+-->
 </head>
 <body>
-<main>
-  <h1>Case study locker</h1>
+<main class="tool-main">
+  <h1 class="tool-title">Case study locker</h1>
   <p class="lede">
     Encrypts your "Digitizing forms" case study so it can sit safely in your public
     GitHub repo. Everything happens in this browser tab; nothing is uploaded anywhere.
@@ -95,7 +51,7 @@
   <label for="pw2">Confirm password</label>
   <input type="password" id="pw2" autocomplete="new-password">
 
-  <button type="button" id="encrypt">Encrypt</button>
+  <button type="button" class="act act--lead" id="encrypt">Encrypt</button>
   <p class="status" id="status" aria-live="polite"></p>
 
   <label for="output">Encrypted result</label>
@@ -107,7 +63,7 @@
       <li>Replace everything between that tag and its closing <code>&lt;/script&gt;</code> with the result.</li>
     </ol>
   </div>
-  <button type="button" class="secondary" id="copy">Copy result</button>
+  <button type="button" class="act act--line" id="copy">Copy result</button>
 </main>
 
 <script>
